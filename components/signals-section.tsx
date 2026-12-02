@@ -6,30 +6,118 @@ import { useRef, useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Lightbulb, Palette, Code2, Rocket, ArrowRight } from "lucide-react"
+import { ArrowRight, Check, X } from "lucide-react"
+import { GridBeams } from "@/components/grid-beams"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const signals = [
+/* ── Specimens: each card shows a small piece of real interface (Interflect bento style) ── */
+
+const specimenBox = "rounded-[10px] border border-border bg-background"
+
+function SolverSpecimen() {
+  return (
+    <div className={cn(specimenBox, "w-full max-w-xs px-3 py-2.5 font-mono text-[11px] leading-relaxed")}>
+      <p className="text-muted-foreground">$ npm test</p>
+      <p className="flex items-center gap-1.5 text-coral line-through decoration-coral/60">
+        <X className="h-3 w-3" aria-hidden="true" /> checkout total rounds wrong
+      </p>
+      <p className="flex items-center gap-1.5 text-accent-ink">
+        <Check className="h-3 w-3" aria-hidden="true" /> 42 passing
+      </p>
+    </div>
+  )
+}
+
+function DesignSpecimen() {
+  return (
+    <div className="flex w-full flex-wrap items-end gap-6">
+      <div className="flex items-end gap-4 text-foreground">
+        {[
+          ["48", "text-5xl"],
+          ["32", "text-[2rem]"],
+          ["20", "text-xl"],
+          ["14", "text-sm"],
+        ].map(([size, cls]) => (
+          <span key={size} className="flex flex-col items-center gap-2">
+            <span className={cn(cls, "font-semibold leading-none tracking-tight")}>Aa</span>
+            <span className="font-mono text-[10px] text-muted-foreground">{size}</span>
+          </span>
+        ))}
+      </div>
+      <div className="flex items-end gap-2">
+        {[
+          ["bg-foreground", "ink"],
+          ["bg-muted-foreground", "mist"],
+          ["bg-accent", "teal"],
+          ["bg-coral", "coral"],
+        ].map(([bg, name]) => (
+          <span key={name} className="flex flex-col items-center gap-2">
+            <span className={cn(bg, "h-8 w-8 rounded-lg border border-border")} />
+            <span className="font-mono text-[10px] text-muted-foreground">{name}</span>
+          </span>
+        ))}
+      </div>
+      <span className="h-8 rounded-full bg-[image:var(--brand-gradient)] px-4 text-xs font-medium leading-8 text-white">
+        Gradient
+      </span>
+    </div>
+  )
+}
+
+function CodeSpecimen() {
+  return (
+    <pre className={cn(specimenBox, "w-full max-w-xs overflow-x-auto px-3 py-2.5 font-mono text-[11px] leading-relaxed text-muted-foreground")}>
+      <span className="text-accent-ink">export function</span> <span className="text-foreground">Card</span>() {"{"}
+      {"\n"}  <span className="text-accent-ink">return</span> <span className="text-foreground">&lt;article</span>
+      {"\n"}    <span className="text-accent-ink">className</span>=&quot;card&quot;
+      {"\n"}  <span className="text-foreground">/&gt;</span>
+      {"\n"}{"}"}
+    </pre>
+  )
+}
+
+function InnovationSpecimen() {
+  const stack = ["Next.js 16", "React 19", "Convex", "Tailwind v4", "AI agents"]
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {stack.map((t, i) => (
+        <span
+          key={t}
+          className="inline-flex h-6 items-center gap-1.5 rounded-full bg-muted px-2.5 font-mono text-[10px] text-muted-foreground"
+        >
+          {i === stack.length - 1 && (
+            <span className="h-1.5 w-1.5 rounded-full bg-accent motion-safe:animate-pulse" />
+          )}
+          {t}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+type Signal = { title: string; description: string; specimen: React.ReactNode }
+
+const signals: Signal[] = [
   {
     title: "Problem Solver",
     description: "Turning complex challenges into elegant solutions",
-    icon: Lightbulb,
+    specimen: <SolverSpecimen />,
   },
   {
     title: "Design Enthusiast",
     description: "Creating beautiful and intuitive user experiences",
-    icon: Palette,
+    specimen: <DesignSpecimen />,
   },
   {
     title: "Code Artist",
     description: "Crafting clean, maintainable, and efficient code",
-    icon: Code2,
+    specimen: <CodeSpecimen />,
   },
   {
     title: "Innovation Driver",
     description: "Always exploring new technologies and approaches",
-    icon: Rocket,
+    specimen: <InnovationSpecimen />,
   },
 ]
 
@@ -139,7 +227,7 @@ export function SignalsSection({ onContactClick }: SignalsSectionProps) {
           {/* Section header */}
           <div ref={headerRef} className="mb-16">
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">01 / Overview</span>
-          <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+          <h2 className="mt-4 font-display text-5xl md:text-7xl tracking-tight">
             Crafting digital experiences with passion and precision
           </h2>
         </div>
@@ -167,38 +255,28 @@ export function SignalsSection({ onContactClick }: SignalsSectionProps) {
   )
 }
 
-function SignalCard({
-  signal,
-  className,
-}: {
-  signal: { title: string; description: string; icon: React.ElementType }
-  className?: string
-}) {
-  const Icon = signal.icon
-
+function SignalCard({ signal, className }: { signal: Signal; className?: string }) {
   return (
     <article
       className={cn(
-        "group relative",
-        "bg-card border border-border/50 rounded-2xl p-8",
-        "transition-all duration-500 ease-out",
-        "hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5",
-        "hover:-translate-y-1",
+        "group relative flex flex-col justify-between gap-8",
+        "bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-[var(--shadow-card)]",
+        "transition-[border-color,translate] duration-300 ease-(--ease-out)",
+        "hover:border-accent/50 hover:-translate-y-1",
         className,
       )}
     >
-      {/* Icon */}
-      <div className="mb-6 w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
-        <Icon className="w-6 h-6 text-accent" />
+      {/* Specimen thumbnail */}
+      <div className="flex min-h-28 items-end" aria-hidden="true">
+        {signal.specimen}
       </div>
 
-      {/* Title */}
-      <h3 className="font-[var(--font-bebas)] text-3xl md:text-4xl tracking-tight mb-3 group-hover:text-accent transition-colors duration-300">
-        {signal.title}
-      </h3>
-
-      {/* Description */}
-      <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{signal.description}</p>
+      <div>
+        <h3 className="font-display text-3xl md:text-4xl tracking-tight mb-2 group-hover:text-accent-ink transition-colors duration-300">
+          {signal.title}
+        </h3>
+        <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{signal.description}</p>
+      </div>
 
       {/* Decorative corner accent */}
       <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-accent/40 group-hover:bg-accent transition-colors duration-300" />
@@ -210,9 +288,9 @@ function ConnectCard({ className, onClick }: { className?: string; onClick?: () 
   return (
     <article
       className={cn(
-        "group relative",
+        "group relative overflow-hidden",
         "bg-gradient-to-br from-accent/10 via-accent/5 to-transparent",
-        "border border-accent/30 rounded-2xl p-8 md:p-12",
+        "border border-accent/30 rounded-2xl p-8 md:p-12 lg:p-8",
         "flex flex-col items-center justify-center text-center",
         "transition-all duration-500 ease-out",
         "hover:border-accent hover:shadow-2xl hover:shadow-accent/10",
@@ -220,18 +298,22 @@ function ConnectCard({ className, onClick }: { className?: string; onClick?: () 
         className,
       )}
     >
+      {/* Its own little grid with beams, like Interflect's showcase panels */}
+      <div className="grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
+      <GridBeams rows={[[3, 6.5, 0.8], [9, 7.5, 3.1]]} cols={[[4, 7, 1.9], [11, 8, 4.4]]} />
+
       {/* Title */}
-      <h3 className="font-[var(--font-bebas)] text-5xl md:text-6xl tracking-tight mb-6">Let's Connect</h3>
+      <h3 className="relative font-display text-5xl md:text-6xl tracking-tight mb-6">Let's Connect</h3>
 
       {/* Subtitle */}
-      <p className="text-lg md:text-xl text-foreground/80 mb-8 max-w-md">Ready to bring your ideas to life?</p>
+      <p className="relative text-lg md:text-xl text-foreground/80 mb-8 max-w-md">Ready to bring your ideas to life?</p>
 
       {/* CTA Button */}
       <button
         onClick={onClick}
         className={cn(
-          "group/btn relative px-8 py-4 rounded-full z-10",
-          "bg-accent text-white font-medium",
+          "group/btn relative px-6 py-4 rounded-full z-10 whitespace-nowrap",
+          "bg-accent text-accent-foreground font-medium",
           "transition-all duration-300",
           "hover:shadow-lg hover:shadow-accent/50 hover:scale-105",
           "flex items-center gap-2",

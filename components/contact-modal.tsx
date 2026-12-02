@@ -74,7 +74,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       <Drawer open={open} onOpenChange={handleOpenChange}>
         <DrawerContent className="max-h-[90vh] flex flex-col">
           <DrawerHeader className="text-left border-b border-border/50">
-            <DrawerTitle className="font-(--font-bebas) text-3xl tracking-tight">
+            <DrawerTitle className="font-display text-3xl tracking-tight">
               Get in Touch
             </DrawerTitle>
             <DrawerDescription className="text-sm text-muted-foreground mt-1">
@@ -108,7 +108,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
         )}
       >
         <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/50">
-          <DialogTitle className="font-(--font-bebas) text-3xl md:text-4xl tracking-tight">
+          <DialogTitle className="font-display text-3xl md:text-4xl tracking-tight">
             Get in Touch
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground mt-1">

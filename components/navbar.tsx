@@ -56,7 +56,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-(--font-bebas) text-xl md:text-xl tracking-wider text-foreground hover:text-primary transition-colors duration-200 cursor-pointer"
+            className="font-display text-xl md:text-xl tracking-wider text-foreground hover:text-primary transition-colors duration-200 cursor-pointer"
           >
            <Image src="/logo.webp" alt="TED.CODE" width={32} height={32} className="w-10 h-10 rounded-full" />
           </Link>
