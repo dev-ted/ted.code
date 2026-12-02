@@ -61,7 +61,7 @@ export function HighlightText({ children, className = "", parallaxSpeed = 0.3 }:
     <span ref={containerRef} className={`relative inline-block ${className}`}>
       <span
         ref={textRef}
-        className="relative z-10 bg-gradient-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent"
+        className="relative z-10 text-brand-gradient"
         style={{
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",

@@ -52,7 +52,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
         </div>
 
         {/* Main content */}
-        <div ref={contentRef} className="flex-1 w-full md:pl-28">
+        <div ref={contentRef} className="flex-1 w-full md:pl-10">
         <SplitFlapAudioProvider>
           <div className="relative">
             <SplitFlapText text="TED.CODE" speed={80} />
@@ -62,7 +62,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
           </div>
         </SplitFlapAudioProvider>
 
-        <h2 className="font-(--font-bebas) text-muted-foreground/90 text-[clamp(1rem,3vw,2rem)] mt-3 md:mt-4 tracking-wide">
+        <h2 className="font-display text-muted-foreground/90 text-[clamp(1rem,3vw,2rem)] mt-3 md:mt-4 tracking-wide">
           Crafting Digital Experiences
         </h2>
 

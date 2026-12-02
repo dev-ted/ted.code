@@ -4,7 +4,6 @@ import type React from "react"
 import { motion } from "framer-motion"
 import { useMemo, useState, useCallback, useEffect, useRef, createContext, useContext } from "react"
 import { Volume2, VolumeX } from "lucide-react"
-import { useTheme } from "next-themes"
 
 interface AudioContextType {
   isMuted: boolean
@@ -188,12 +187,10 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
 
   const tileDelay = 0.15 * index
 
-  const bgColor = isSettled ? "hsla(0, 0.00%, 0.00%, 0.01)" : isDark ? "rgba(122, 22, 55, 0.23)" : "rgba(122, 22, 55, 0.23)"
+  const bgColor = isSettled ? "hsla(0, 0.00%, 0.00%, 0.01)" : "color-mix(in oklab, var(--accent) 15%, transparent)"
 
   useEffect(() => {
     if (intervalRef.current) clearInterval(intervalRef.current)
@@ -253,7 +250,7 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
       initial={skipEntrance ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: tileDelay, duration: 0.3, ease: "easeOut" }}
-      className="relative overflow-hidden flex items-center justify-center font-(family-name:--font-bebas)"
+      className="relative overflow-hidden flex items-center justify-center font-display"
       style={{
         fontSize: "clamp(4rem, 15vw, 14rem)",
         width: "0.65em",
@@ -267,7 +264,7 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
 
       <div className="absolute inset-x-0 top-0 bottom-1/2 flex items-end justify-center overflow-hidden">
         <span
-          className="block translate-y-[0.52em] leading-none transition-colors duration-150 bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent"
+          className="block translate-y-[0.52em] leading-none transition-colors duration-150 text-brand-gradient"
           style={{
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
@@ -279,7 +276,7 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
 
       <div className="absolute inset-x-0 top-1/2 bottom-0 flex items-start justify-center overflow-hidden">
         <span
-          className="-translate-y-[0.52em] leading-none transition-colors duration-150 bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent"
+          className="-translate-y-[0.52em] leading-none transition-colors duration-150 text-brand-gradient"
           style={{
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
@@ -308,7 +305,7 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
       >
         <div className="flex h-full items-end justify-center">
           <span
-            className="translate-y-[0.52em] leading-none transition-colors duration-150 bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent"
+            className="translate-y-[0.52em] leading-none transition-colors duration-150 text-brand-gradient"
             style={{
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",

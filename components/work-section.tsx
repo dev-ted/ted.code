@@ -87,7 +87,7 @@ export function WorkSection() {
         <div ref={headerRef} className="mb-16 flex items-end justify-between">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">02 / Projects</span>
-          <h2 className="mt-4 font-(--font-bebas) text-5xl md:text-7xl tracking-tight">Building Digital Magic </h2>
+          <h2 className="mt-4 font-display text-5xl md:text-7xl tracking-tight">Building Digital Magic </h2>
         </div>
         <p className="hidden md:block max-w-xs font-mono text-xs text-muted-foreground text-right leading-relaxed">
           Showcasing my recent work and creations and projects i've contributed to.
@@ -273,7 +273,7 @@ function WorkCard({
         </div>
         <h3
           className={cn(
-            "mt-3 font-(--font-bebas) text-2xl md:text-4xl tracking-tight transition-colors duration-300",
+            "mt-3 font-display text-2xl md:text-4xl tracking-tight transition-colors duration-300",
             isActive ? "text-accent" : "text-foreground",
           )}
         >

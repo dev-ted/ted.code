@@ -89,7 +89,7 @@ export function PortfolioGridCard({
         </div>
         <h3
           className={cn(
-            "mt-2 font-(--font-bebas) tracking-tight text-foreground",
+            "mt-2 font-display tracking-tight text-foreground",
             compact ? "text-lg md:text-xl" : "text-2xl md:text-3xl",
             highlighted && "text-primary"
           )}

@@ -71,7 +71,7 @@ export function ContactSection({ onContactClick }: ContactSectionProps) {
         {/* Section header */}
         <div ref={headerRef} className="mb-16">
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">04 / Contact</span>
-          <h2 className="mt-4 font-(--font-bebas) text-5xl md:text-7xl tracking-tight">Get in touch</h2>
+          <h2 className="mt-4 font-display text-5xl md:text-7xl tracking-tight">Get in touch</h2>
         </div>
 
         {/* Contact Form */}
